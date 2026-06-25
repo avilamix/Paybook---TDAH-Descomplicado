@@ -32,6 +32,7 @@ import { AdhdQuiz } from "./components/AdhdQuiz";
 import { ValueCalculator } from "./components/ValueCalculator";
 import { DopamineChecklist } from "./components/DopamineChecklist";
 import { WinsChecklist } from "./components/WinsChecklist";
+import { AutoFocusTimer } from "./components/AutoFocusTimer";
 import { CheckoutModal } from "./components/CheckoutModal";
 import { benefitItems, kitModules, testimonials, faqItems } from "./data";
 
@@ -170,6 +171,17 @@ export default function App() {
           <span className="hidden sm:inline">Modo Hiperfoco</span>
           <span className="sm:hidden">Hiperfoco</span>
         </button>
+
+        {/* Focus Timer Anchor */}
+        <a
+          href="#timer-sessao"
+          className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono font-bold uppercase bg-brand-bg text-brand-text/60 hover:text-brand-text hover:bg-brand-muted transition-all duration-300 border border-transparent hover:border-brand-muted"
+          title="Ir para o Timer de Foco de Leitura"
+        >
+          <Clock className="h-3.5 w-3.5 text-brand-primary" />
+          <span className="hidden sm:inline">Timer de Leitura</span>
+          <span className="sm:hidden">Timer</span>
+        </a>
 
         <span className="h-5 w-[1px] bg-brand-muted" />
 
@@ -469,6 +481,40 @@ export default function App() {
         </div>
 
         <DopamineChecklist isBionic={isBionic} />
+      </section>
+
+      {/* 9.5. INTERACTIVE AUTO-FOCUS TIMER SESSÃO */}
+      <section id="timer-sessao" className="py-16 bg-brand-highlight/20 border-y border-brand-muted relative overflow-hidden">
+        <div className="max-w-4xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-6 space-y-4 text-left">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-primary/10 text-brand-primary text-[10px] font-mono font-bold uppercase tracking-wider">
+              <Clock className="h-3 w-3 animate-pulse" />
+              <span>Sessão Controlada</span>
+            </span>
+            <h2 className="font-display text-2xl md:text-3xl font-extrabold text-brand-text leading-tight">
+              Timer de Auto-Foco do Leitor ⏱️
+            </h2>
+            <p className="text-xs md:text-sm text-brand-text/70 leading-relaxed font-light">
+              <FocusReading
+                text="Para mentes com TDAH, a passagem do tempo é invisível ('agora' vs. 'não agora'). Use nosso Timer de Auto-Foco integrado para marcar 25 minutos de atenção livre de culpas e interrupções. Quando o tempo acabar, um sino suave indicará que você completou sua meta cognitiva com sucesso."
+                isBionic={isBionic}
+              />
+            </p>
+            <div className="flex flex-col gap-2.5 pt-2 text-xs text-brand-text/80">
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-brand-accent shrink-0" />
+                <span><strong>Sem bips estressantes:</strong> O final é sinalizado por um sino calmo.</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-brand-primary shrink-0" />
+                <span><strong>Sessões ajustáveis:</strong> Escolha 5m, 15m ou os 25m clássicos.</span>
+              </div>
+            </div>
+          </div>
+          <div className="lg:col-span-6">
+            <AutoFocusTimer isBionic={isBionic} />
+          </div>
+        </div>
       </section>
 
       {/* 10. CURRICULUM ACCORDION (REDUCING INFORMATION OVERLOAD) */}
